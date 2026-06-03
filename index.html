@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>服装印花批量预览工具 - 印花空白版</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 15px;
+            background: #f5f5f5;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 15px;
+        }
+
+        @media (min-width: 900px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .panel {
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .canvas-wrapper {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .canvas-toolbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .canvas-toolbar button {
+            padding: 4px 8px;
+            font-size: 12px;
+            background: #e0e0e0;
+            color: #333;
+            border: none;
+            cursor: pointer;
+        }
+
+        .canvas-toolbar button:hover {
+            background: #ccc;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 1px dashed #ddd;
+            cursor: grab;
+        }
+
+        canvas:active {
+            cursor: grabbing;
+        }
+
+        #drop-zone {
+            border: 2px dashed #bbb;
+            padding: 30px 10px;
+            text-align: center;
+            color: #666;
+            cursor: pointer;
+            background: #fafafa;
+            border-radius: 4px;
+            transition: 0.2s;
+            word-break: break-all;
+        }
+
+        #drop-zone.dragover {
+            background: #e6f7ff;
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px;
+            background: #2f2f2f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #000;
+        }
+
+        .btn-primary {
+            background: #1890ff;
+        }
+
+        .btn-primary:hover {
+            background: #40a9ff;
+        }
+
+        #select_preset {
+            float: right;
+            padding: 5px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+    <script src="./config.js"></script>
+</head>
+
+<body>
+    <div class="grid-container">
+        <div class="panel">
+            <h3 style="margin:0;">控制台 (中心基准) <select name="pets" id="select_preset"></select></h3>
+            <div id="drop-zone">点击选择或拖拽插画</div>
+            <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" style="display: none;">
+            <div class="control-group">
+                <label>全局位置中心点 (X, Y) 偏移:</label>
+                <div class="flex-row">
+                    <input type="range" id="global-x" min="-1000" max="1000" step="1" value="0" title="X轴中心偏移">
+                    <input type="range" id="global-y" min="-1000" max="1000" step="1" value="0" title="Y轴中心偏移">
+                </div>
+            </div>
+            <div class="control-group">
+                <label>全局缩放: <span id="scale-val">1.00</span>x (以中心锚定)</label>
+                <input type="range" id="scale-slider" min="0.05" max="5" step="0.01" value="1">
+            </div>
+            <div class="control-group">
+                <label>全局旋转: <span id="angle-val">0</span>° (以中心锚定)</label>
+                <input type="range" id="angle-slider" min="-180" max="180" step="1" value="0">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto;">
+                <button id="print-all-btn">打印中心点坐标</button>
+                <button id="download-btn" class="btn-primary">批量下载效果图</button>
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
